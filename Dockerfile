@@ -1,7 +1,7 @@
 # Build the manager binary
-ARG DIST_IMG=alpine:3.22
+ARG DIST_IMG=alpine:3.22.8
 
-ARG GO_VERSION=1.24
+ARG GO_VERSION=1.26.12
 
 FROM --platform=${BUILDPLATFORM} golang:${GO_VERSION} AS builder
 

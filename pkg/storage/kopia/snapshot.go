@@ -14,6 +14,7 @@ import (
 	"github.com/kopia/kopia/snapshot"
 	"github.com/kopia/kopia/snapshot/policy"
 	"github.com/kopia/kopia/snapshot/snapshotfs"
+	"github.com/kopia/kopia/snapshot/upload"
 )
 
 func snapshotSingleFile(ctx context.Context, fileName string, r io.Reader, rep repo.RepositoryWriter, tags map[string]string) (*snapshot.Manifest, error) {
@@ -139,8 +140,8 @@ func findPreviousSnapshotManifest(ctx context.Context, rep repo.Repository, sour
 	return result, nil
 }
 
-func setupUploader(ctx context.Context, rep repo.RepositoryWriter) *snapshotfs.Uploader {
-	u := snapshotfs.NewUploader(rep)
+func setupUploader(ctx context.Context, rep repo.RepositoryWriter) *upload.Uploader {
+	u := upload.NewUploader(rep)
 
 	onCtrlC(u.Cancel)
 

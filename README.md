@@ -5,7 +5,7 @@ datasafed
 
 ## Build
 
-`datasafed` requires Go 1.21 or higher.
+`datasafed` requires Go 1.26.12 or higher.
 
 ```bash
 # Compile datasafed binary, output to build/

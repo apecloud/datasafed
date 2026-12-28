@@ -1,87 +1,93 @@
 package kopia
 
 import (
-	"github.com/kopia/kopia/snapshot/snapshotfs"
+	"github.com/kopia/kopia/snapshot/upload"
 
 	"github.com/apecloud/datasafed/pkg/logging"
 )
 
-// LoggingUploadProgress is an implementation of UploadProgress.
+// LoggingUploadProgress is an implementation of upload.Progress.
 type LoggingUploadProgress struct {
 	logger logging.Logger
 }
 
-// UploadStarted implements UploadProgress.
+func (p *LoggingUploadProgress) Enabled() bool { return true }
+
+func (p *LoggingUploadProgress) EstimationParameters() upload.EstimationParameters {
+	return upload.EstimationParameters{Type: upload.EstimationTypeClassic}
+}
+
+// UploadStarted implements upload.Progress.
 func (p *LoggingUploadProgress) UploadStarted() {
 	p.logger.Infof("[PROGRESS] Upload started")
 }
 
-// EstimatedDataSize implements UploadProgress.
-func (p *LoggingUploadProgress) EstimatedDataSize(fileCount int, totalBytes int64) {
+// EstimatedDataSize implements upload.Progress.
+func (p *LoggingUploadProgress) EstimatedDataSize(fileCount, totalBytes int64) {
 	p.logger.Infof("[PROGRESS] Estimated data size: %d files, %d bytes", fileCount, totalBytes)
 }
 
-// UploadFinished implements UploadProgress.
+// UploadFinished implements upload.Progress.
 func (p *LoggingUploadProgress) UploadFinished() {
 	p.logger.Infof("[PROGRESS] Upload finished")
 }
 
-// HashedBytes implements UploadProgress.
+// HashedBytes implements upload.Progress.
 func (p *LoggingUploadProgress) HashedBytes(numBytes int64) {
 	p.logger.Infof("[PROGRESS] Hashed %d bytes", numBytes)
 }
 
-// ExcludedFile implements UploadProgress.
+// ExcludedFile implements upload.Progress.
 func (p *LoggingUploadProgress) ExcludedFile(fname string, numBytes int64) {
 	p.logger.Infof("[PROGRESS] Excluded %s (%d bytes)", fname, numBytes)
 }
 
-// ExcludedDir implements UploadProgress.
+// ExcludedDir implements upload.Progress.
 func (p *LoggingUploadProgress) ExcludedDir(dirname string) {
 	p.logger.Infof("[PROGRESS] Excluded %s", dirname)
 }
 
-// CachedFile implements UploadProgress.
+// CachedFile implements upload.Progress.
 func (p *LoggingUploadProgress) CachedFile(fname string, numBytes int64) {
 	p.logger.Infof("[PROGRESS] Cached %s (%d bytes)", fname, numBytes)
 }
 
-// UploadedBytes implements UploadProgress.
+// UploadedBytes implements upload.Progress.
 func (p *LoggingUploadProgress) UploadedBytes(numBytes int64) {
 	p.logger.Infof("[PROGRESS] Uploaded %d bytes", numBytes)
 }
 
-// HashingFile implements UploadProgress.
+// HashingFile implements upload.Progress.
 func (p *LoggingUploadProgress) HashingFile(fname string) {
 	p.logger.Infof("[PROGRESS] Hashing %s", fname)
 }
 
-// FinishedHashingFile implements UploadProgress.
+// FinishedHashingFile implements upload.Progress.
 func (p *LoggingUploadProgress) FinishedHashingFile(fname string, numBytes int64) {
 	p.logger.Infof("[PROGRESS] Finished hashing %s (%d bytes)", fname, numBytes)
 }
 
-// FinishedFile implements UploadProgress.
+// FinishedFile implements upload.Progress.
 func (p *LoggingUploadProgress) FinishedFile(fname string, err error) {
 	p.logger.Infof("[PROGRESS] Finished %s (%v)", fname, err)
 }
 
-// StartedDirectory implements UploadProgress.
+// StartedDirectory implements upload.Progress.
 func (p *LoggingUploadProgress) StartedDirectory(dirname string) {
 	p.logger.Infof("[PROGRESS] Started %s", dirname)
 }
 
-// FinishedDirectory implements UploadProgress.
+// FinishedDirectory implements upload.Progress.
 func (p *LoggingUploadProgress) FinishedDirectory(dirname string) {
 	p.logger.Infof("[PROGRESS] Finished %s", dirname)
 }
 
-// Error implements UploadProgress.
+// Error implements upload.Progress.
 func (p *LoggingUploadProgress) Error(path string, err error, isIgnored bool) {
 	p.logger.Infof("[PROGRESS] Error %s (%v, ignored=%v)", path, err, isIgnored)
 }
 
-var _ snapshotfs.UploadProgress = (*LoggingUploadProgress)(nil)
+var _ upload.Progress = (*LoggingUploadProgress)(nil)
 
 func newLoggingUploadProgress(logger logging.Logger) *LoggingUploadProgress {
 	return &LoggingUploadProgress{logger: logger}
